@@ -39,6 +39,15 @@ then via a further reduction step
     ===>
     <C P D {type:SomeValuesFrom}>
 
+More generally:
+
+    <C owl:subClassof x>
+    <x P D>
+    ===>
+    <C P D {type:Type(x)}>
+
+Where x is an anonymous OWL class expression
+
 ## Equivalence Axioms
 
     EquivalentClasses(C D ... )
