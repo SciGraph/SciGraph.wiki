@@ -5,7 +5,9 @@ A graph is a set of nodes (vertices) and edges:
     G = <V,E>
 
 An edge E is tuple consisting of a source and target node, an edge
-type and any number of properties
+type (property) and any number of annotations (tag value pairs)
+
+    E = <S,R,T,A*>
 
 A path P is any sequence of edges connecting a source/starting node
 and target/end node, where each edge in the chain is connected to the
