@@ -19,35 +19,35 @@ Paths can be restricted by Path rules.
 
 between named classes:
 
-   SubClassOf(C D)  where C and D are named classes
-   ===>
-   <C owl:subClassof D>
+    SubClassOf(C D)  where C and D are named classes
+    ===>
+    <C owl:subClassof D>
 
 for class expressions:
 
-   SubClassOf(C SomeValuesFrom(P D))
-   ===>
-   <C owl:subClassof SomeValuesFrom(P D)>
-   <SomeValuesFrom(P D) P D>
+    SubClassOf(C SomeValuesFrom(P D))
+    ===>
+    <C owl:subClassof SomeValuesFrom(P D)>
+    <SomeValuesFrom(P D) P D>
 
 then via a further reduction step      
 
-   <C owl:subClassof SomeValuesFrom(P D)>
-   <SomeValuesFrom(P D) P D>
-   ===>
-   <C P D {type:SomeValuesFrom}>
+    <C owl:subClassof SomeValuesFrom(P D)>
+    <SomeValuesFrom(P D) P D>
+    ===>
+    <C P D {type:SomeValuesFrom}>
 
 ## Equivalence Axioms
 
-   EquivalentClasses(C D ... )
-   ===>
-   <C owl:equivalentTo D>
-   ...
+    EquivalentClasses(C D ... )
+    ===>
+    <C owl:equivalentTo D>
+    ...
 
 ## PropertyAssertions
 
-   ObjectPropertyAssertion(P I J)
-   ===>
-   <I P J {type:ObjectPropertyAssertion}>
+    ObjectPropertyAssertion(P I J)
+    ===>
+    <I P J {type:ObjectPropertyAssertion}>
 
 same idea for APE, DPE
