@@ -62,3 +62,83 @@ Where x is an anonymous OWL class expression
     <I P J {type:ObjectPropertyAssertion}>
 
 same idea for APE, DPE
+
+# Queries involving OWL semantics
+
+An OWL class expression can be translated to NNF, CNF, DNF, or
+operated on directly by recursively applying the following procedures.
+
+The procedures are incomplete (only cover a subset of OWL and may be incomplete for that subset). They are valid, with the exception of union / negation, which is only valid over an alternative closed-world interpretation - i.e. not OWL but useful.
+
+## Conjunctive queries
+
+An OWL conjunctive expression
+
+    C and D and .... 
+
+Can be processed by taking the intersection of processing all individual elements
+
+Formally
+
+    { x : x in q(C) /\ q(D) /\ ... }
+
+This is VALID but INCOMPLETE. For complete queries, use Elk.
+
+## Disjunctive queries
+
+Disjunctive queries onder open world semantics are hard. We provide a
+closed world interpretation.
+
+An OWL disjunctive expression
+
+    C or D or .... 
+
+Can be processed by taking the union of processing all individual elements
+
+Formally
+
+    { x : x in q(C) \/ q(D) \/ ... }
+
+Under the OWA, this is INVALID and INCOMPLETE.
+
+Under the CWA, This is VALID but INCOMPLETE.
+
+## ObjectSomeValuesFrom
+
+Any class expression
+
+    P some D
+
+Will yield paths
+
+    <_ P D>
+
+Or paths
+
+    <_ P x> <x SubClassOf* D>
+
+## Making use of property characteristics
+
+TBD: should inferred edges be labeled somehow?
+
+### Transitivity
+
+Transitivity holds whether the edge is a subclass, an existential edge (e.g. from a subclassof-some-values-from) or an object property assertion.
+
+    Transitive(P)
+    <X P Y> <Y P Z>
+    ===>
+    < X P Z>
+
+### Symmetry
+
+**ONLY HOLDS FOR OPEs**
+
+### Property Chains
+
+### Reflexivity
+
+SubClassOf is reflexive
+
+### SUbPropertyOf
+
