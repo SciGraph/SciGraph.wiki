@@ -1,3 +1,21 @@
+* How can SciGraph be added to my build?
+
+    <repositories>
+      <repository>
+        <id>CRBS</id>
+        <name>CRBS Maven Repo</name>
+        <url>http://maven.crbs.ucsd.edu/nexus/content/repositories/NIF-snapshot</url>
+      </repository>
+    </repositories>
+    ...
+    <dependency>
+      <groupId>edu.sdsc</groupId>
+      <artifactId>scigraph-core</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+      <scope>compile</scope>
+    </dependency>
+
 * How can an ontology be loaded into a Neo4j graph?
 
  `mvn exec:java -Dexec.mainClass=edu.sdsc.scigraph.owlapi.OwlLoader -Dexec.arguments="-c src/test/resources/loadExample.yaml"`
