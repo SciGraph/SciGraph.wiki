@@ -1,5 +1,7 @@
 * How can SciGraph be added to my build?
 
+<!-- language: xml -->
+
     <repositories>
       <repository>
         <id>CRBS</id>
