@@ -10,7 +10,7 @@ OWL -\> Neo4j Translations
     AnnotationAssertion(:p :i "foo")
     )
 
-![](TestAnnotationAssertionLiteral.png)
+![](images/TestAnnotationAssertionLiteral.png)
 
 **TestAnnotationAssertionObject**
 
@@ -21,7 +21,7 @@ OWL -\> Neo4j Translations
     AnnotationAssertion(:p :i :j)
     )
 
-![](TestAnnotationAssertionObject.png)
+![](images/TestAnnotationAssertionObject.png)
 
 **TestClassAssertion**
 
@@ -31,7 +31,7 @@ OWL -\> Neo4j Translations
     ClassAssertion(:c :i)
     )
 
-![](TestClassAssertion.png)
+![](images/TestClassAssertion.png)
 
 **TestEquivalentClasses**
 
@@ -41,7 +41,7 @@ OWL -\> Neo4j Translations
     EquivalentClasses(:x :y :z)
     )
 
-![](TestEquivalentClasses.png)
+![](images/TestEquivalentClasses.png)
 
 **TestEquivalentToIntersectionOf**
 
@@ -52,7 +52,7 @@ OWL -\> Neo4j Translations
     EquivalentClasses(:definedClass ObjectIntersectionOf( :genus ObjectSomeValuesFrom(:p :fillerClass)))
     )
 
-![](TestEquivalentToIntersectionOf.png)
+![](images/TestEquivalentToIntersectionOf.png)
 
 **TestExistentialClassAssertion**
 
@@ -63,7 +63,7 @@ OWL -\> Neo4j Translations
     ClassAssertion( ObjectSomeValuesFrom(:p :c) :i)
     )
 
-![](TestExistentialClassAssertion.png)
+![](images/TestExistentialClassAssertion.png)
 
 **TestGCISubClassOf**
 
@@ -74,7 +74,7 @@ OWL -\> Neo4j Translations
     SubClassOf(ObjectSomeValuesFrom(:p :subclass) ObjectSomeValuesFrom(:p :superclass))
     )
 
-![](TestGCISubClassOf.png)
+![](images/TestGCISubClassOf.png)
 
 **TestObjectPropertyAssertion**
 
@@ -85,7 +85,7 @@ OWL -\> Neo4j Translations
     ObjectPropertyAssertion(:p :i :j)
     )
 
-![](TestObjectPropertyAssertion.png)
+![](images/TestObjectPropertyAssertion.png)
 
 **TestSubAnnotationPropertyOf**
 
@@ -95,7 +95,7 @@ OWL -\> Neo4j Translations
     SubAnnotationPropertyOf(:subproperty :superproperty)
     )
 
-![](TestSubAnnotationPropertyOf.png)
+![](images/TestSubAnnotationPropertyOf.png)
 
 **TestSubClassOf**
 
@@ -105,7 +105,7 @@ OWL -\> Neo4j Translations
     SubClassOf(:subclass :superclass)
     )
 
-![](TestSubClassOf.png)
+![](images/TestSubClassOf.png)
 
 **TestSubClassOfExistential**
 
@@ -116,7 +116,7 @@ OWL -\> Neo4j Translations
     SubClassOf(:subclass ObjectSomeValuesFrom(:p :superclass))
     )
 
-![](TestSubClassOfExistential.png)
+![](images/TestSubClassOfExistential.png)
 
 **TestSubObjectPropertyChainOf**
 
@@ -126,7 +126,7 @@ OWL -\> Neo4j Translations
     SubObjectPropertyOf(ObjectPropertyChain(:p1 :p2) :p3)
     )
 
-![](TestSubObjectPropertyChainOf.png)
+![](images/TestSubObjectPropertyChainOf.png)
 
 **TestSubObjectPropertyOf**
 
@@ -136,5 +136,5 @@ OWL -\> Neo4j Translations
     SubObjectPropertyOf(:subproperty :superproperty)
     )
 
-![](TestSubObjectPropertyOf.png)
+![](images/TestSubObjectPropertyOf.png)
 
