@@ -52,11 +52,6 @@
       # This can be any format that owl-api can read
       - http://example.org/wineBottles.ttl
 
-    curies:
-      # CURIEs are mapped during load time. Another property is added to each node.
-      http://example.org/wine/WINE_ : WINE
-      http://example.org/other/OTHER_ : OTHER
-
     categories:
       # Categories are applied after the graph has been loaded. They propagate from the
       # from the parent URI and add a property attribute to all subclasses. A concept
@@ -73,3 +68,26 @@
         properties: # Properties are appended so there may be multiple values
         - http://example.org/wine#hasExactSynonym
         - http://example.org/wine#AKA
+
+* What can be specified in the runtime configuration?
+
+<!-- language: yaml -->
+
+    curies:
+      # CURIEs are mapped during runtime time.
+      http://example.org/wine/WINE_ : WINE
+      http://example.org/other/OTHER_ : OTHER
+
+    serviceMetadata:
+      # Application specific OpenRefine settings 
+      name: 'SciGraph Reconciliation Service'
+      identifierSpace: 'http://example.org'
+      schemaSpace: 'http://example.org'
+      view: {
+        url: 'http://localhost:9000/scigraph/refine/view/{{id}}'
+      }
+      preview: {
+        url: 'http://localhost:9000/scigraph/refine/preview/{{id}}',
+        width: 400,
+        height: 400
+     }
