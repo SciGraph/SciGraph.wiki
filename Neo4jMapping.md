@@ -183,4 +183,3 @@ OWL -\> Neo4j Translations
     )
 
 ![](images/TestSubObjectPropertyOf.png)
-
