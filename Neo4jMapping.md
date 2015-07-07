@@ -1,5 +1,5 @@
-OWL -\> Neo4j Translations
-==========================
+OWL -&gt; Neo4j Translations
+============================
 
 **TestAnnotationAssertionLiteral**
 
