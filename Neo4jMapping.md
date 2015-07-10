@@ -31,6 +31,7 @@ OWL -&gt; Neo4j Translations
     Declaration(Class(:c))
     Declaration(NamedIndividual(:i))
     ClassAssertion(:c :i)
+    ClassAssertion(:c _:anonymousIndividual)
     )
 
 ![](images/TestClassAssertion.png)
@@ -152,6 +153,18 @@ OWL -&gt; Neo4j Translations
     )
 
 ![](images/TestSubClassOf.png)
+
+**TestSubClassOfAnnotation**
+
+    Prefix(:=<http://example.org/>)
+
+    Ontology(:TestSubclassOf
+    SubClassOf(
+    Annotation(:foo "bar"^^xsd:string) 
+    :subclass :superclass)
+    )
+
+![](images/TestSubClassOfAnnotation.png)
 
 **TestSubClassOfExistential**
 
