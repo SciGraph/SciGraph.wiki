@@ -10,7 +10,6 @@ SciGraph serializes graph query results (from /graph resources or dynamic querie
 | JSON        | application/graphson      | .graphson | An alternative [JSON graph format](https://github.com/tinkerpop/blueprints/wiki/GraphSON-Reader-and-Writer-Library)
 | XML         | application/xml           | .xml      | Defaults to the graphml format below
 | XML         | application/graphml+xml   | .graphml  | The [GraphML format](http://graphml.graphdrawing.org/)
-| XML         | application/xgmml         | .gr       | Cytoscape's [xgmml format](http://wiki.cytoscape.org/XGMML)
 | TEXT        | text/gml                  | .gml      | [Graph Modelling Language](https://en.wikipedia.org/wiki/Graph_Modelling_Language)
 | TEXT        | text/csv                  | .csv      | Comma Separated Values
 | TEXT        | text/tab-separated-values | .tsv      | Tab Separated Values
