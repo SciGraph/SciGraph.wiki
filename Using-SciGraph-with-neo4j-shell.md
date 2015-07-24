@@ -1,0 +1,17 @@
+[`neo4j-shell`](http://neo4j.com/docs/stable/shell.html) is a great tool for querying, traversing, and analyzing Neo4j graphs. It can also load a SciGraph graph but SciGraph uses custom lucene analyzers which aren't available to `neo4j-shell` unless you add them to the classpath. Note that because of the way the `neo4j-shell` script launches launches you can't just modify your classpath environment variable. To adjust the classpath:
+
+* Run `mvn package` in `SciGraph-core`
+
+* Launch `neo4j-shell` like this:
+ 
+````
+    CLASSPATH_PREFIX=/path/to/SciGraph-core/target/* neo4j-shell -path /path/to/a/SciGraph
+````
+
+* Run a query like:
+
+````
+    START n = node:node_auto_index(label='foo')
+    MATCH (n)
+    RETURN n;
+````
