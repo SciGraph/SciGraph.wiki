@@ -22,4 +22,6 @@ or
 
 ![](aspect-images/manyaspect.png)
 
-where the path between the start of the causation and the end of the causation is unknown.
+where the path between the start of the causation and the end of the causation is not direct and has a variable number of nodes in the path. In this case the Cypher needed to capture the extra metadata explodes and requires many `OPTIONAL` clauses.
+
+Graph aspects are designed to address just such concerns. Graph aspects simply implement an `invoke` method that will receive an in memory TinkerGraph containing a single row of the Cypher result and mutate it as needed - keeping the initial Cypher query lean and focused. Aspects also have access to the underlying `GraphDatabaseService` to traverse as needed.
