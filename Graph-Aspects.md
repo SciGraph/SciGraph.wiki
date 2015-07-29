@@ -6,3 +6,14 @@ As an example, consider a domain that includes evidence for pairs of nodes (ie s
 
 ![](aspect-images/noaspect.png)
 
+where the association contains metadata about the fact that `thing0` causes `thing1`. This pattern would be very trivial to capture with Cypher:
+
+````
+MATCH path = (a)-[:causes]->(b),
+      (a)<-[:subject]-(metadata)-[:object]->(b)
+RETURN path, metadata
+````
+
+In this case the path from `a` to `b` is of interest but the metadata is also useful to return. As paths from `a` to `b` become more complex, so do queries to get all of their evidence. Consider:
+
+![](aspect-images/aspect.png)
