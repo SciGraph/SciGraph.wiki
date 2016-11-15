@@ -1,26 +1,17 @@
 * How can SciGraph be added to my build?
 
 <!-- language: xml -->
-
-    <repositories>
-      <repository>
-        <id>CRBS</id>
-        <name>CRBS Maven Repo</name>
-        <url>http://maven.crbs.ucsd.edu/nexus/content/repositories/NIF-snapshot</url>
-      </repository>
-    </repositories>
-    ...
     <dependency>
-      <groupId>edu.sdsc</groupId>
+      <groupId>io.scigraph</groupId>
       <artifactId>scigraph-core</artifactId>
-      <version>1.0-SNAPSHOT</version>
+      <version>2.0</version>
       <type>jar</type>
       <scope>compile</scope>
     </dependency>
 
 * How can an ontology be loaded into a Neo4j graph from the command line?
 
- `mvn exec:java -Dexec.mainClass=edu.sdsc.scigraph.owlapi.OwlLoader -Dexec.arguments="-c src/test/resources/loadExample.yaml"`
+ `mvn exec:java -Dexec.mainClass=io.scigraph.owlapi.OwlLoader -Dexec.arguments="-c src/test/resources/loadExample.yaml"`
   Customize `loadExample.yaml` as necessary. You may also want to set your `MAVEN_OPTS` environment variable to allow better performance: `-server -d64 -XX:+UseParNewGC -XX:+UseConcMarkSweepGC -XX:+CMSParallelRemarkEnabled -XX:+AggressiveOpts -XX:+UseFastAccessorMethods -XX:+UseBiasedLocking -XX:NewRatio=2 -Xms8G -Xmx16G -XX:-ReduceInitialCardMarks` (depending on the memory available to you).
 
 * How can an ontology be loaded into a Neo4j graph from Java?
