@@ -15,11 +15,11 @@ Within a clique, a leader is chosen to represent the entire clique. All the edge
 The leader is prioritized on 3 levels.
 
 1. Annotation
-  Nodes annotated with a specific annotation will be used in priority as leader. If two nodes within the same clique have the annotation, it'll fallback on 2.
+  * Nodes annotated with a specific annotation will be used in priority as leader. If two nodes within the same clique have the annotation, it'll fallback on 2.
 2. Prefix prioritization
-  Provide a list of prefixes to prioritize. If this fails to select a leader, we fallback on 3.
+  * Provide a list of prefixes to prioritize. If this fails to select a leader, we fallback on 3.
 3. Alphabetical order
-  Will select the first node in alphabetical order.
+  * Will select the first node in alphabetical order.
 
 ## Usage
 The clique post processor is enabled and configurable in the yaml load file:
