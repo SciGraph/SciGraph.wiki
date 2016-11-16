@@ -23,6 +23,23 @@ The leader is prioritized on 3 levels.
 
 ## Usage
 The clique post processor is enabled and configurable in the yaml load file:
+
+```
+cliqueConfiguration:
+  relationships:
+    - [list of relationships that define a clique]
+    - ...
+  leaderAnnotation: [Annotation in the ontology to design a leader]
+  leaderPriority:
+    - [list of prefixes to prioritize]
+    - ...
+  leaderForbiddenLabels:
+    - [list of Neo4j labels which cannot be leaders]
+    - ..
+  batchCommitSize: [Optional int to define commits after x nodes have been processed. Influences the memory usage.]
+```
+
+For example:
 ```
 cliqueConfiguration:
   relationships:
@@ -42,4 +59,5 @@ cliqueConfiguration:
     - http://purl.obolibrary.org/obo/ZP_
   leaderForbiddenLabels:
     - anonymous
+  batchCommitSize: 100000
 ```
