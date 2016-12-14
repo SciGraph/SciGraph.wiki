@@ -1,6 +1,7 @@
 Post processors are meant to modify the graph right after the standard graph load occurs.
 
 * [Clique merge](https://github.com/SciGraph/SciGraph/wiki/Post-processors#clique-merge)
+* [Edge labeler](https://github.com/SciGraph/SciGraph/wiki/Post-processors#edge-labeler)
 
 ## Clique merge
 
@@ -60,4 +61,31 @@ cliqueConfiguration:
   leaderForbiddenLabels:
     - anonymous
   batchCommitSize: 100000
+```
+
+## Edge labeler
+
+## Motivation
+
+In SciGraph, edge are typed by their IRIs. For graph exploration or debugging, it is convenient to add the labels to the edges.
+
+## Solution
+Since edges' types are IRIs (in most cases), we can fetch the associated node property label and add it to the edge property. If no node is found, for example for an owl relationship, or if no label exists then the edge will still get a `label` property using the `type`.
+
+For example, before running the edge labeler:
+```
+:isDefinedBy[14288]{}
+:http://purl.obolibrary.org/obo/RO_0002525[94272775]{iri:"http://purl.obolibrary.org/obo/RO_0002525",convenience:true,owlType:"subClassOf"}
+```
+
+After:
+```
+:isDefinedBy[14288]{label:"isDefinedBy"}
+:http://purl.obolibrary.org/obo/RO_0002525[94272775]{label:"is subsequence of",iri:"http://purl.obolibrary.org/obo/RO_0002525",convenience:true,owlType:"subClassOf"}
+```
+
+## Usage
+Add this line in the yaml configuration file to enable the Edge labeler:
+```
+addEdgeLabel: true
 ```
