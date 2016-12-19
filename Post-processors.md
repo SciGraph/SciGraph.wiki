@@ -70,7 +70,9 @@ cliqueConfiguration:
 In SciGraph, edge are typed by their IRIs. For graph exploration or debugging, it is convenient to add the labels to the edges.
 
 ## Solution
-Since edges' types are IRIs (in most cases), we can fetch the associated node property label and add it to the edge property. If no node is found, for example for an owl relationship, or if no label exists then the edge will still get a `label` property using the `type`.
+Since edges' types are IRIs (in most cases), we can fetch the associated node property label and add it to the edge property. If no node is found, for example for an owl relationship, or if no label exists then the edge will still get a `lbl` property using the `type`.
+
+Note: The property `lbl` is used instead of `label` because `label` is a reserved edge property in TinkerGraphs. TinkerGraphs are widely used in SciGraph for in-memory data modeling therefore, so instead of handcrafting a wrapper around that, it was easier to use a non-conventional edge property, especially that it is provided more for convenience.
 
 For example, before running the edge labeler:
 ```
@@ -80,8 +82,8 @@ For example, before running the edge labeler:
 
 After:
 ```
-:isDefinedBy[14288]{label:"isDefinedBy"}
-:http://purl.obolibrary.org/obo/RO_0002525[94272775]{label:"is subsequence of",iri:"http://purl.obolibrary.org/obo/RO_0002525",convenience:true,owlType:"subClassOf"}
+:isDefinedBy[14288]{lbl:"isDefinedBy"}
+:http://purl.obolibrary.org/obo/RO_0002525[94272775]{lbl:"is subsequence of",iri:"http://purl.obolibrary.org/obo/RO_0002525",convenience:true,owlType:"subClassOf"}
 ```
 
 ## Usage
