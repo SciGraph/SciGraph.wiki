@@ -2,6 +2,8 @@ Post processors are meant to modify the graph right after the standard graph loa
 
 * [Clique merge](https://github.com/SciGraph/SciGraph/wiki/Post-processors#clique-merge)
 * [Edge labeler](https://github.com/SciGraph/SciGraph/wiki/Post-processors#edge-labeler)
+* [All nodes labeler](https://github.com/SciGraph/SciGraph/wiki/Post-processors#all-nodes-labeler)$
+* [Anonymous node tagger](https://github.com/SciGraph/SciGraph/wiki/Post-processors#anonymous-node-tagger)
 
 ## Clique merge
 
