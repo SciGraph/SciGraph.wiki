@@ -91,3 +91,34 @@ Add this line in the yaml configuration file to enable the Edge labeler:
 ```
 addEdgeLabel: true
 ```
+
+## All nodes labeler
+
+## Motivation
+
+In order to use Neo4j's schema index, in addition to a property a Neo4j label has to be provided. A user will often want to look for a node by an IRI. Without a schema index, Neo4j will scan all the nodes to return the matching one.
+
+## Solution
+Tag all the nodes in the graph with a generic label, so a schema index can be added for this generic label and a property, for example the iri.
+
+
+## Usage
+Add this line in the yaml configuration file to enable the all nodes labeler:
+```
+allNodesLabel: Node
+```
+
+## Anonymous node tagger
+
+## Motivation
+skolemization?
+
+## Solution
+Nodes that need to be tagged with the OWL anonymous label are expected pre-marked with a node property. The post-processor will look for the nodes with this property and will label them.
+
+
+## Usage
+Add this line in the yaml configuration file to enable the anonymous node tagger:
+```
+anonymousNodeProperty: https://monarchinitiative.org/MONARCH_anonymous
+```
