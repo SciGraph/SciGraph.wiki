@@ -113,6 +113,7 @@ allNodesLabel: Node
 ## Anonymous node tagger
 
 ## Motivation
+TODO
 skolemization?
 
 ## Solution
