@@ -113,8 +113,7 @@ allNodesLabel: Node
 ## Anonymous node tagger
 
 ## Motivation
-TODO
-skolemization?
+For users using skolemization patterns to represent blank nodes as IRIs and wish to maintain the 'anonymous' Neo4J label on these nodes.
 
 ## Solution
 Nodes that need to be tagged with the OWL anonymous label are expected pre-marked with a node property. The post-processor will look for the nodes with this property and will label them.
